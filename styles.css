@@ -297,6 +297,37 @@ button {
     object-fit: cover;
 }
 
+.shot-video {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Play badge */
+.shot-video::before,
+.shot-video::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+}
+
+.shot-video::before {
+    width: clamp(44px, 30%, 64px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--light);
+}
+
+.shot-video::after {
+    width: clamp(16px, 11%, 23px);
+    aspect-ratio: 1;
+    margin-left: 2px;
+    background: var(--moss);
+    clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+
 /* ---------- About ---------- */
 
 .about {
@@ -402,6 +433,18 @@ button {
     max-width: 92vw;
     max-height: calc(94vh - 60px);
     border-radius: 14px;
+}
+
+.lightbox-video {
+    display: block;
+    height: min(94vh - 60px, 92vw * 16 / 9);
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    background: var(--jacket);
+}
+
+.lightbox [hidden] {
+    display: none;
 }
 
 .lightbox::backdrop {
